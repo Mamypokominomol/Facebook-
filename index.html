@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Facebook - Log In or Sign Up</title>
+    <!-- เรียกใช้ Tailwind CSS แบบไม่ต้องติดตั้ง -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* CSS Animation สำหรับความน่ากลัว */
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-3px, 3px) }
+            40% { transform: translate(-3px, -3px) }
+            60% { transform: translate(3px, 3px) }
+            80% { transform: translate(3px, -3px) }
+            100% { transform: translate(0) }
+        }
+        .glitch-text {
+            text-shadow: 4px 4px 0 #ff0000, -4px -4px 0 #0000ff;
+            animation: glitch 0.1s infinite;
+        }
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        body {
+            overflow: hidden; /* ป้องกันการเลื่อนหน้าจอ */
+            user-select: none; /* ห้ามคลุมดำ */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ส่วนที่ 1: หน้า Login (จะแสดงก่อน) -->
+    <div id="login-screen" class="min-h-screen bg-[#f0f2f5] flex flex-col items-center justify-center p-4 font-sans">
+        <div class="mb-8">
+            <h1 class="text-blue-600 text-6xl font-bold tracking-tighter">facebook</h1>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl shadow-md w-full max-w-sm border border-gray-200">
+            <div class="text-center text-lg text-gray-700 mb-4">เข้าสู่ระบบ Facebook</div>
+            
+            <form id="login-form" class="flex flex-col gap-3">
+                <input type="text" placeholder="หมายเลขมือถือหรืออีเมล" class="p-3 border border-gray-300 rounded-md bg-gray-50 focus:border-blue-500 outline-none text-base" required>
+                <div class="relative">
+                    <input type="password" placeholder="รหัสผ่าน" class="w-full p-3 border border-gray-300 rounded-md bg-gray-50 focus:border-blue-500 outline-none text-base" required>
+                </div>
+                <button type="submit" class="bg-[#1877f2] hover:bg-[#166fe5] text-white font-bold text-xl py-3 rounded-md shadow-sm transition-transform active:scale-95 mt-2">
+                    เข้าสู่ระบบ
+                </button>
+                <div class="text-center mt-2">
+                    <span class="text-[#1877f2] text-sm hover:underline cursor-pointer">ลืมรหัสผ่านใช่หรือไม่?</span>
+                </div>
+                <hr class="my-2 border-gray-300">
+                <div class="text-center">
+                    <button type="button" class="bg-[#42b72a] hover:bg-[#36a420] text-white font-bold py-2 px-4 rounded-md shadow-sm">
+                        สร้างบัญชีใหม่
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="mt-8 flex flex-col items-center gap-2 text-xs text-gray-500">
+            <div class="flex gap-4">
+                <span>ภาษาไทย</span>
+                <span>English (UK)</span>
+                <span>More...</span>
+            </div>
+            <div>Meta © 2024</div>
+        </div>
+    </div>
+
+    <!-- ส่วนที่ 2: หน้า HACKED (ซ่อนอยู่ตอนแรก) -->
+    <div id="hacked-screen" class="hidden fixed inset-0 bg-black font-mono z-[9999] text-green-500 cursor-none">
+        <!-- Background Logs -->
+        <div id="logs-container" class="absolute inset-0 opacity-30 p-2 text-xs break-all pointer-events-none overflow-hidden"></div>
+        
+        <!-- Red Flash -->
+        <div class="absolute inset-0 bg-red-600 opacity-20 animate-pulse pointer-events-none"></div>
+
+        <!-- Main Content -->
+        <div class="relative z-10 flex flex-col items-center justify-center h-full text-center p-4">
+            <!-- Icon Skull SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-600 animate-bounce mb-6 drop-shadow-[0_0_15px_rgba(255,0,0,1)]"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M8 20v2h8v-2"/><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20"/></svg>
+            
+            <h1 class="text-5xl md:text-7xl font-black text-red-600 tracking-widest bg-black px-2 glitch-text mb-2">HACKED</h1>
+            
+            <div class="bg-red-600 text-white px-6 py-2 font-bold animate-pulse rounded mb-8 text-xl border-2 border-white">
+                ระบบถูกเจาะสมบูรณ์
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full max-w-sm bg-black/80 p-4 rounded-lg border border-red-500">
+                <div class="flex justify-between text-sm font-bold text-red-500 mb-2">
+                    <span class="animate-pulse">กำลังส่งข้อมูลส่วนตัว...</span>
+                    <span id="progress-text" class="text-white text-lg">0%</span>
+                </div>
+                <div class="h-6 bg-gray-900 border border-red-500 rounded-full overflow-hidden relative">
+                    <div id="progress-bar" class="h-full bg-red-600 transition-all duration-75 shadow-[0_0_10px_red]" style="width: 0%"></div>
+                    <div class="absolute inset-0 bg-[url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAIklEQVQIW2NkQAKrVq36zwjjgzj//v37zaDIfwYMjFDJAAAzxhTZ51O0zAAAAABJRU5ErkJggg==')] opacity-30"></div>
+                </div>
+                <div class="text-center mt-3 text-sm text-red-400 font-bold animate-pulse">
+                    ⚠️ ห้ามปิดเครื่องเด็ดขาด ข้อมูลกำลังสูญหาย ⚠️
+                </div>
+            </div>
+        </div>
+
+        <!-- Container สำหรับ Popups -->
+        <div id="popups-container"></div>
+    </div>
+
+    <script>
+        // --- Configuration ---
+        const thaiErrorMessages = [
+            "กำลังเจาะเข้าระบบ...",
+            "ตรวจพบช่องโหว่ความปลอดภัย",
+            "กำลังดูดข้อมูลรูปภาพในเครื่อง...",
+            "กำลังเข้าถึงแอปธนาคาร...",
+            "กำลังส่งรายชื่อผู้ติดต่อ...",
+            "เปิดใช้งานกล้องหน้า...",
+            "กำลังบันทึกเสียงสนทนา...",
+            "ระบบกำลังเสียหาย 98%",
+            "อย่าปิดเครื่อง! ข้อมูลกำลังรั่วไหล",
+            "ส่งพิกัด GPS ไปยังเซิร์ฟเวอร์...",
+        ];
+        
+        let audioCtx;
+        let isStarted = false;
+
+        // --- Sound Function ---
+        function playSound() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!audioCtx) audioCtx = new AudioContext();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = Math.random() > 0.5 ? 'sawtooth' : 'square';
+                osc.frequency.setValueAtTime(100 + Math.random() * 800, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(50, audioCtx.currentTime + 0.1);
+
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.2);
+            } catch (e) {
+                console.error("Audio Error", e);
+            }
+        }
+
+        // --- Logic ---
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (isStarted) return;
+            isStarted = true;
+
+            // เปลี่ยนหน้าจอ
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('hacked-screen').classList.remove('hidden');
+
+            // เริ่มสั่นยาว (ถ้าอุปกรณ์รองรับ)
+            if (navigator.vibrate) {
+                try { navigator.vibrate(10000); } catch(e){}
+            }
+
+            // Loop ต่างๆ
+            startHackingLoops();
+        });
+
+        function startHackingLoops() {
+            // 1. Logs Loop
+            const logsContainer = document.getElementById('logs-container');
+            setInterval(() => {
+                const div = document.createElement('div');
+                div.textContent = `> uploading_packet_${Math.floor(Math.random()*999)}.bin`;
+                logsContainer.prepend(div);
+                if (logsContainer.children.length > 20) logsContainer.lastChild.remove();
+            }, 100);
+
+            // 2. Progress Loop
+            let progress = 0;
+            const bar = document.getElementById('progress-bar');
+            const text = document.getElementById('progress-text');
+            setInterval(() => {
+                if (progress < 100) progress += 0.4;
+                bar.style.width = `${progress}%`;
+                text.textContent = `${Math.floor(progress)}%`;
+            }, 50);
+
+            // 3. Main Error/Sound/Vibrate Loop
+            const popupsContainer = document.getElementById('popups-container');
+            setInterval(() => {
+                playSound();
+                
+                // ย้ำการสั่น
+                if (navigator.vibrate) try { navigator.vibrate(2000); } catch(e){}
+
+                // สร้าง Popup
+                const msg = thaiErrorMessages[Math.floor(Math.random() * thaiErrorMessages.length)];
+                const x = Math.random() * 80 + 5;
+                const y = Math.random() * 80 + 5;
+                const rot = Math.random() * 20 - 10;
+
+                const popup = document.createElement('div');
+                popup.className = 'absolute bg-white border-4 border-red-600 p-2 shadow-2xl w-72 animate-pop flex flex-col z-50';
+                popup.style.top = `${y}%`;
+                popup.style.left = `${x}%`;
+                popup.style.transform = `translate(-50%, -50%) rotate(${rot}deg)`;
+                
+                popup.innerHTML = `
+                    <div class="bg-red-600 text-white text-sm font-bold px-2 py-1 flex justify-between">
+                        <span>แจ้งเตือนระบบ</span>
+                        <span>X</span>
+                    </div>
+                    <div class="p-3 flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-600 shrink-0"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                        <div class="text-black text-sm font-bold leading-tight">${msg}</div>
+                    </div>
+                `;
+
+                popupsContainer.appendChild(popup);
+
+                // ลบ Popup เก่าออกถ้าเยอะเกิน
+                if (popupsContainer.children.length > 10) {
+                    popupsContainer.removeChild(popupsContainer.firstChild);
+                }
+            }, 800);
+        }
+    </script>
+</body>
+</html>
+
+  
